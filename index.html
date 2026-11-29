@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusAI — The Ultimate AI Tools Directory & Discovery Hub</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+              950: '#1e1b4b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased">
+
+  <!-- Ambient Radial Glow -->
+  <div class="ambient-glow"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#07090e]/80 backdrop-blur-xl transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Logo & Brand -->
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="resetFiltersAndHome()">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-600 via-indigo-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-brand-500/30">
+          <i data-lucide="sparkles" class="w-6 h-6 text-white"></i>
+        </div>
+        <div>
+          <span class="text-2xl font-extrabold tracking-tight gradient-text-accent">Nexus<span class="text-white">AI</span></span>
+          <span class="hidden sm:inline-block ml-2 px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30">Directory</span>
+        </div>
+      </div>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="#directory" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-4 h-4 text-brand-400"></i> Explore
+        </a>
+        <a href="#categories" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="layers" class="w-4 h-4 text-cyan-400"></i> Categories
+        </a>
+        <button onclick="openQuizModal()" class="hover:text-white transition-colors flex items-center gap-1.5 text-amber-400 hover:text-amber-300">
+          <i data-lucide="wand-2" class="w-4 h-4"></i> AI Finder Quiz
+        </button>
+        <button onclick="toggleFavoritesFilter()" id="nav-fav-btn" class="hover:text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="bookmark" class="w-4 h-4 text-rose-400"></i> Saved
+          <span id="saved-count-badge" class="px-1.5 py-0.2 text-xs bg-rose-500/20 text-rose-300 rounded-full border border-rose-500/30">0</span>
+        </button>
+      </nav>
+
+      <!-- Right Action Controls -->
+      <div class="flex items-center space-x-3">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="p-2.5 rounded-xl border border-white/10 hover:border-white/25 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all" title="Toggle Light / Dark Mode">
+          <i data-lucide="sun" id="theme-icon" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Submit Tool Button -->
+        <button onclick="openSubmitModal()" class="flex items-center space-x-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 shadow-md shadow-brand-600/30 hover:shadow-brand-600/50 transition-all border border-brand-400/30">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Submit Tool</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative pt-12 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center z-10">
+    <!-- Top Pill Announcement -->
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-300 text-xs font-semibold mb-6 animate-pulse-slow">
+      <span class="flex h-2 w-2 rounded-full bg-emerald-400"></span>
+      <span>Curated & Updated for 2026</span>
+      <span class="text-slate-400">•</span>
+      <span class="text-white">50+ Verified Artificial Intelligence Tools</span>
+    </div>
+
+    <!-- Main Headline -->
+    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
+      Discover the World's Best <br class="hidden sm:inline" />
+      <span class="gradient-text-accent">Artificial Intelligence</span> Tools
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-slate-400 text-base sm:text-lg mb-10 leading-relaxed">
+      The definitive directory to search, compare, bookmark, and discover state-of-the-art AI tools for coding, video, writing, audio, and visual design.
+    </p>
+
+    <!-- Main Search Bar -->
+    <div class="max-w-3xl mx-auto mb-8 relative">
+      <div class="glass-panel p-2 rounded-2xl flex items-center shadow-2xl border border-white/15 focus-within:border-brand-500 focus-within:ring-2 focus-within:ring-brand-500/20">
+        <div class="pl-4 pr-3 text-slate-400">
+          <i data-lucide="search" class="w-6 h-6"></i>
+        </div>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="Search by tool name, capability, model (e.g. 'Claude', 'Video Gen', 'Photorealism')..." 
+          class="w-full bg-transparent border-0 text-white placeholder-slate-400 text-base sm:text-lg focus:outline-none py-3"
+          autocomplete="off"
+        >
+        <button id="clear-search-btn" class="hidden pr-3 text-slate-400 hover:text-white" title="Clear Search">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div class="hidden sm:flex items-center pr-3">
+          <kbd class="px-2 py-1 text-xs font-mono font-semibold text-slate-400 bg-white/5 border border-white/10 rounded-md">/ to search</kbd>
+        </div>
+      </div>
+
+      <!-- Quick Search Trending Tags -->
+      <div class="flex items-center justify-center flex-wrap gap-2 mt-4 text-xs text-slate-400">
+        <span class="font-medium text-slate-500">Trending Now:</span>
+        <button onclick="setSearchQuery('ChatGPT')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors">#ChatGPT</button>
+        <button onclick="setSearchQuery('Claude 3.5')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors">#Claude3.5</button>
+        <button onclick="setSearchQuery('Cursor')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors">#Cursor</button>
+        <button onclick="setSearchQuery('Midjourney')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors">#Midjourney</button>
+        <button onclick="setSearchQuery('Runway')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors">#Runway</button>
+        <button onclick="setSearchQuery('DeepSeek')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors">#DeepSeek</button>
+        <button onclick="setSearchQuery('ElevenLabs')" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-colors">#ElevenLabs</button>
+      </div>
+    </div>
+
+    <!-- Live Statistics Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-4">
+      <div class="glass-panel p-4 rounded-xl border border-white/5">
+        <div class="text-2xl sm:text-3xl font-extrabold text-white" id="stat-total-tools">50+</div>
+        <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-semibold">Curated Tools</div>
+      </div>
+      <div class="glass-panel p-4 rounded-xl border border-white/5">
+        <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400">11</div>
+        <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-semibold">Specialized Domains</div>
+      </div>
+      <div class="glass-panel p-4 rounded-xl border border-white/5">
+        <div class="text-2xl sm:text-3xl font-extrabold text-brand-400">100%</div>
+        <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-semibold">Verified Quality</div>
+      </div>
+      <div class="glass-panel p-4 rounded-xl border border-white/5">
+        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">Free & Pro</div>
+        <div class="text-xs text-slate-400 mt-1 uppercase tracking-wider font-semibold">All Budgets Covered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive AI Quiz Finder Banner -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+    <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-900/60 via-purple-900/40 to-indigo-950/70 border border-brand-500/30 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+      <div class="flex items-center space-x-5 text-left">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-400 to-orange-500 flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/20">
+          <i data-lucide="sparkle" class="w-8 h-8 text-white"></i>
+        </div>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-white mb-1">Not sure which tool fits your goal?</h2>
+          <p class="text-slate-300 text-sm max-w-xl">Take our 15-second AI recommendation wizard. Tell us your project goal and budget, and get personalized top picks.</p>
+        </div>
+      </div>
+      <button onclick="openQuizModal()" class="shrink-0 px-6 py-3 rounded-xl font-bold text-sm text-slate-900 bg-white hover:bg-slate-100 transition-all shadow-lg hover:shadow-xl flex items-center gap-2">
+        <i data-lucide="play-circle" class="w-5 h-5 text-brand-600"></i>
+        Start AI Tool Finder
+      </button>
+    </div>
+  </section>
+
+  <!-- Featured / Spotlight Tools -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14" id="featured-section">
+    <div class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="flame" class="w-6 h-6 text-orange-400"></i>
+        <h2 class="text-2xl font-bold text-white tracking-tight">Spotlight of the Week</h2>
+      </div>
+      <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Editor's Choice</span>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="featured-tools-grid">
+      <!-- Rendered dynamically via app.js -->
+    </div>
+  </section>
+
+  <!-- Main Directory Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24" id="directory">
+    
+    <!-- Category Pills Tabs (Sticky Navigation) -->
+    <div class="mb-8" id="categories">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Filter By Category</span>
+        <button onclick="resetCategory()" class="text-xs text-brand-400 hover:text-brand-300 font-medium">Reset Category</button>
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto pb-3 scrollbar-none" id="category-pills-container">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </div>
+
+    <!-- Filter & Sort Toolbar Controls -->
+    <div class="glass-panel p-4 rounded-2xl mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/10">
+      
+      <!-- Left Filters: Pricing & Bookmarks -->
+      <div class="flex items-center flex-wrap gap-2">
+        <span class="text-xs font-semibold text-slate-400 mr-1">Pricing:</span>
+        <button onclick="setPricingFilter('all')" data-price="all" class="price-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-brand-600 text-white">All</button>
+        <button onclick="setPricingFilter('freemium')" data-price="freemium" class="price-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-slate-300">Freemium</button>
+        <button onclick="setPricingFilter('free')" data-price="free" class="price-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-slate-300">100% Free</button>
+        <button onclick="setPricingFilter('opensource')" data-price="opensource" class="price-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-slate-300">Open Source</button>
+        <button onclick="setPricingFilter('paid')" data-price="paid" class="price-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-slate-300">Paid / Pro</button>
+        
+        <div class="h-4 w-[1px] bg-white/10 mx-1 hidden sm:block"></div>
+
+        <!-- Only Saved Toggle -->
+        <button onclick="toggleFavoritesFilter()" id="favorites-filter-toggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white/5 hover:bg-white/10 text-slate-300 flex items-center gap-1.5">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 text-rose-400"></i>
+          <span>Saved Only</span>
+        </button>
+      </div>
+
+      <!-- Right Controls: Sort & Grid/List View -->
+      <div class="flex items-center gap-3 self-end md:self-auto">
+        <!-- Sort Dropdown -->
+        <div class="flex items-center space-x-2 text-xs">
+          <span class="text-slate-400 font-medium">Sort:</span>
+          <select id="sort-select" onchange="handleSortChange(this.value)" class="bg-[#0f172a] text-slate-200 border border-white/10 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-brand-500 font-medium cursor-pointer">
+            <option value="popular">Most Popular</option>
+            <option value="rating">Highest Rated</option>
+            <option value="reviews">Most Reviewed</option>
+            <option value="alpha">Name (A-Z)</option>
+          </select>
+        </div>
+
+        <!-- View Switcher (Grid vs List) -->
+        <div class="flex items-center bg-white/5 border border-white/10 rounded-lg p-1">
+          <button id="view-grid-btn" onclick="setViewMode('grid')" class="p-1 rounded text-white bg-brand-600 transition-colors" title="Grid View">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          </button>
+          <button id="view-list-btn" onclick="setViewMode('list')" class="p-1 rounded text-slate-400 hover:text-white transition-colors" title="List View">
+            <i data-lucide="list" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Result Count Indicator -->
+    <div class="flex items-center justify-between text-xs text-slate-400 mb-6 px-1">
+      <div>
+        Showing <span id="displayed-tools-count" class="font-bold text-white">0</span> of <span id="total-tools-count" class="font-bold text-white">0</span> tools
+        <span id="active-filter-indicator" class="ml-2 text-brand-400"></span>
+      </div>
+      <button onclick="resetAllFilters()" id="reset-all-btn" class="hidden text-brand-400 hover:text-brand-300 font-semibold underline">
+        Clear All Filters
+      </button>
+    </div>
+
+    <!-- Main Tools Container (Grid / List) -->
+    <div id="tools-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Injected dynamically via app.js -->
+    </div>
+
+    <!-- No Results Empty State -->
+    <div id="empty-state" class="hidden text-center py-20 px-4 glass-panel rounded-2xl border border-white/10">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/5 flex items-center justify-center text-slate-400">
+        <i data-lucide="search-x" class="w-8 h-8"></i>
+      </div>
+      <h3 class="text-xl font-bold text-white mb-2">No AI tools matched your query</h3>
+      <p class="text-slate-400 text-sm max-w-md mx-auto mb-6">Try adjusting your keywords, switching categories, or clearing pricing filters.</p>
+      <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-brand-600 hover:bg-brand-500 transition-all">
+        Reset All Filters
+      </button>
+    </div>
+
+  </section>
+
+  <!-- Floating Comparison Dock -->
+  <div id="compare-dock" class="floating-compare-dock">
+    <div class="glass-panel p-3 sm:p-4 rounded-2xl border border-brand-500/40 shadow-2xl flex items-center gap-4 bg-[#0a0f1d]/95 backdrop-blur-2xl">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-brand-600/30 text-brand-300 border border-brand-500/30 flex items-center justify-center">
+          <i data-lucide="git-compare" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs font-bold text-white">Compare Tools (<span id="compare-count">0</span>/3)</div>
+          <div class="text-[11px] text-slate-400">Select up to 3 tools for side-by-side analysis</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2" id="compare-pills">
+        <!-- Injected dynamically -->
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openCompareModal()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs shadow-lg shadow-brand-600/40 transition-all">
+          Compare Now
+        </button>
+        <button onclick="clearComparison()" class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-white/5" title="Clear all">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- 1. Tool Detail Modal -->
+  <div id="tool-detail-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="modal-content glass-panel w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/20 p-6 sm:p-8 bg-[#0b101d] text-left shadow-2xl relative">
+      <button onclick="closeDetailModal()" class="absolute top-6 right-6 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="detail-modal-body">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Side-by-Side Comparison Modal -->
+  <div id="compare-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="modal-content glass-panel w-full max-w-5xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/20 p-6 sm:p-8 bg-[#0b101d] text-left shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+        <div>
+          <h3 class="text-2xl font-extrabold text-white">Side-by-Side Tool Comparison</h3>
+          <p class="text-xs text-slate-400 mt-1">Comparing features, pricing, ratings, and best use-cases</p>
+        </div>
+        <button onclick="closeCompareModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="compare-modal-table-container" class="overflow-x-auto">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Submit Tool Modal -->
+  <div id="submit-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="modal-content glass-panel w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/20 p-6 sm:p-8 bg-[#0b101d] text-left shadow-2xl relative">
+      <button onclick="closeSubmitModal()" class="absolute top-6 right-6 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="mb-6">
+        <h3 class="text-2xl font-bold text-white">Submit an AI Tool</h3>
+        <p class="text-xs text-slate-400 mt-1">Submit a tool for instant preview & inclusion in our directory.</p>
+      </div>
+
+      <form id="submit-tool-form" onsubmit="handleToolSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Tool Name *</label>
+          <input type="text" id="submit-name" required placeholder="e.g. DreamWeaver AI" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Category *</label>
+            <select id="submit-category" required class="w-full bg-[#0d1322] border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500">
+              <option value="chatbots">Chatbots & LLMs</option>
+              <option value="coding">Coding & Dev</option>
+              <option value="image">Image & Art</option>
+              <option value="video">Video & Motion</option>
+              <option value="audio">Audio & Voice</option>
+              <option value="productivity">Productivity & Office</option>
+              <option value="research">Research & Data</option>
+              <option value="writing">Writing & Marketing</option>
+              <option value="design">Design & Graphics</option>
+              <option value="3d">3D & Gaming</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1.5">Pricing Model *</label>
+            <select id="submit-pricing" required class="w-full bg-[#0d1322] border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500">
+              <option value="freemium">Freemium</option>
+              <option value="free">100% Free</option>
+              <option value="opensource">Open Source</option>
+              <option value="paid">Paid</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Website URL *</label>
+          <input type="url" id="submit-url" required placeholder="https://example.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Short Tagline (1 sentence) *</label>
+          <input type="text" id="submit-tagline" required placeholder="e.g. Generate realistic 3D game models from natural text in seconds." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Key Features (comma separated)</label>
+          <input type="text" id="submit-features" placeholder="e.g. Real-time rendering, Clean topology, FBX Export, API" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1.5">Full Description</label>
+          <textarea id="submit-desc" rows="3" placeholder="Provide a helpful summary of what makes this tool unique..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-brand-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 shadow-lg shadow-brand-600/30 transition-all">
+          Submit Tool for Verification
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Interactive AI Tool Finder Quiz Modal -->
+  <div id="quiz-modal" class="modal-overlay fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="modal-content glass-panel w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/20 p-6 sm:p-8 bg-[#0b101d] text-left shadow-2xl relative">
+      <button onclick="closeQuizModal()" class="absolute top-6 right-6 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="quiz-container">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-[#06080d] py-16 px-4 sm:px-6 lg:px-8 text-slate-400 text-sm">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+      
+      <!-- Col 1: Brand -->
+      <div class="space-y-4">
+        <div class="flex items-center space-x-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-cyan-400 flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="text-xl font-extrabold gradient-text-accent">Nexus<span class="text-white">AI</span></span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          The premier open discovery platform and directory for artificial intelligence applications, tools, and developer resources.
+        </p>
+        <div class="text-xs text-slate-500">
+          © 2026 NexusAI Hub. All rights reserved.
+        </div>
+      </div>
+
+      <!-- Col 2: Categories -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Top Categories</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#directory" onclick="setCategoryFilter('coding')" class="hover:text-white transition-colors">Coding & Dev Tools</a></li>
+          <li><a href="#directory" onclick="setCategoryFilter('image')" class="hover:text-white transition-colors">Image & Art Generators</a></li>
+          <li><a href="#directory" onclick="setCategoryFilter('video')" class="hover:text-white transition-colors">Video & Animation</a></li>
+          <li><a href="#directory" onclick="setCategoryFilter('audio')" class="hover:text-white transition-colors">Voice & Music AI</a></li>
+          <li><a href="#directory" onclick="setCategoryFilter('chatbots')" class="hover:text-white transition-colors">LLMs & Conversational</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Resources -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Navigation</h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#directory" class="hover:text-white transition-colors">Explore All Tools</a></li>
+          <li><button onclick="openQuizModal()" class="hover:text-white transition-colors">AI Recommendation Quiz</button></li>
+          <li><button onclick="openSubmitModal()" class="hover:text-white transition-colors">Submit Your Tool</button></li>
+          <li><button onclick="toggleFavoritesFilter()" class="hover:text-white transition-colors">My Bookmarked Tools</button></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Newsletter -->
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Weekly AI Digest</h4>
+        <p class="text-xs text-slate-400 mb-3">Get the top 5 newly discovered AI tools delivered every Tuesday.</p>
+        <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2">
+          <input type="email" required placeholder="Enter your email" class="w-full bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-brand-500">
+          <button type="submit" class="w-full py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500 transition-all">
+            Subscribe Free
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
